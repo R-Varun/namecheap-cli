@@ -1,0 +1,43 @@
+name: Publish a GitHub release to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (e.g. v0.2.0)
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/namecheap-agent-cli/
+    concurrency: publish-pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download and verify the released wheel and source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          release=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,assets)
+          jq -e --arg tag "$TAG" '.tagName == $tag and (.isDraft | not) and (.isPrerelease | not)' <<< "$release" >/dev/null
+          base="namecheap_agent_cli-${TAG#v}"
+          for file in "$base-py3-none-any.whl" "$base.tar.gz"; do
+            digest=$(jq -er --arg file "$file" '.assets[] | select(.name == $file) | .digest' <<< "$release")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$file" --dir dist
+            echo "${digest#sha256:}  dist/$file" | sha256sum --check
+          done
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
