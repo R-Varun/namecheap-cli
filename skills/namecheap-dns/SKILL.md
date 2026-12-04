@@ -7,6 +7,8 @@ description: Manage Namecheap BasicDNS records, nameserver delegation, domain av
 
 Use the installed `namecheap` CLI (`namecheap-agent-cli`) to inspect and update Namecheap BasicDNS records and nameserver delegation safely with structured JSON output, dry runs, optimistic state-hash locking, automatic backups, and live DNS-over-HTTPS propagation checks.
 
+Install the CLI with `uv tool install namecheap-agent-cli`. To inspect its schema without API credentials, run `uvx --from namecheap-agent-cli namecheap schema`.
+
 ## Core Safety Rules
 
 1. **Discover first**: Run `namecheap schema` if you need exact command flags, zone JSON schema, or error codes.

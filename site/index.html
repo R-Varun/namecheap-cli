@@ -432,14 +432,15 @@
       <div class="install-card">
         <div class="install-top">
           <div class="install-tabs" role="tablist" aria-label="Package runner">
-            <button class="tab" role="tab" type="button" aria-selected="true" data-cmd="uv tool install 'git+https://github.com/R-Varun/namecheap-cli'" data-hint="Installs the standalone namecheap command in an isolated uv environment.">uv tool</button>
-            <button class="tab" role="tab" type="button" aria-selected="false" data-cmd="uvx --from 'git+https://github.com/R-Varun/namecheap-cli' namecheap schema" data-hint="Try immediately with zero installation or API credentials.">uvx (try now)</button>
-            <button class="tab" role="tab" type="button" aria-selected="false" data-cmd="pipx install 'git+https://github.com/R-Varun/namecheap-cli'" data-hint="Installs globally via pipx on Python 3.11+.">pipx</button>
+            <button class="tab" role="tab" type="button" aria-selected="true" data-cmd="uv tool install namecheap-agent-cli" data-hint="Install the namecheap command from PyPI with uv.">uv tool</button>
+            <button class="tab" role="tab" type="button" aria-selected="false" data-cmd="uvx --from namecheap-agent-cli namecheap schema" data-hint="Print the JSON schema without configuring a Namecheap account.">uvx (try now)</button>
+            <button class="tab" role="tab" type="button" aria-selected="false" data-cmd="pipx install namecheap-agent-cli" data-hint="Install the namecheap command from PyPI with pipx.">pipx</button>
+            <button class="tab" role="tab" type="button" aria-selected="false" data-cmd="python -m pip install namecheap-agent-cli" data-hint="Run inside a Python 3.11+ virtual environment.">pip</button>
           </div>
-          <span class="install-hint" id="install-hint">Installs the standalone namecheap command in an isolated uv environment.</span>
+          <span class="install-hint" id="install-hint">Install the namecheap command from PyPI with uv.</span>
         </div>
         <div class="install-row">
-          <code id="install-command">uv tool install 'git+https://github.com/R-Varun/namecheap-cli'</code>
+          <code id="install-command">uv tool install namecheap-agent-cli</code>
           <button class="copy" type="button" id="copy">Copy command</button>
         </div>
         <span id="copy-status" role="status" aria-live="polite" hidden></span>
@@ -448,7 +449,7 @@
 
     <section class="section" id="safety" aria-labelledby="safety-title">
       <div class="eyebrow">Built for whole-zone replacement safety</div>
-      <h2 id="safety-title">Namecheap's API overwrites every host record at once.<br>This CLI makes every write safe to automate.</h2>
+      <h2 id="safety-title">Namecheap replaces the whole set of host records.<br>Preview the changes before you apply them.</h2>
       <div class="grid-3">
         <article class="card">
           <span class="step-num">01 / DETERMINISTIC JSON</span>
@@ -527,6 +528,7 @@
 
     <section class="section" aria-label="Documentation links">
       <div class="links">
+        <a href="https://pypi.org/project/namecheap-agent-cli/">PyPI package ↗</a>
         <a href="https://github.com/R-Varun/namecheap-cli#readme">README &amp; Quickstart ↗</a>
         <a href="https://github.com/R-Varun/namecheap-cli/blob/main/docs/agents.md">Agent Integration Guide ↗</a>
         <a href="https://github.com/R-Varun/namecheap-cli/blob/main/docs/cli.md">Command Reference ↗</a>

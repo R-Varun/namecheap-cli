@@ -4,10 +4,10 @@
 
 ## Quick Facts
 
-- Package: `namecheap-agent-cli` (command: `namecheap`, version `__CLI_VERSION__`)
+- PyPI package: [`namecheap-agent-cli`](https://pypi.org/project/namecheap-agent-cli/) (command: `namecheap`, version `__CLI_VERSION__`)
 - Repository: https://github.com/R-Varun/namecheap-cli
-- Install: `uv tool install 'git+https://github.com/R-Varun/namecheap-cli'`
-- Zero-install schema discovery: `uvx --from 'git+https://github.com/R-Varun/namecheap-cli' namecheap schema`
+- Install: `uv tool install namecheap-agent-cli`
+- Try without credentials: `uvx --from namecheap-agent-cli namecheap schema`
 - Output contract: Single JSON document on `stdout` (`schema_version: 1`) for every normal execution and error; `--human` for terse terminal text.
 - Write safety: Every mutation (`dns add`, `dns set`, `dns remove`, `dns apply`, `ns set`, `restore`) is a dry-run preview unless `--yes --if-match <STATE_HASH>` is passed. Writes take a local domain lock, save a `0600` backup and journal before calling `setHosts`, verify every record/TTL/MXpref/email mode afterward, and never auto-retry writes.
 

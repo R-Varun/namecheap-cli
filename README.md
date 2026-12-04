@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="namecheap-cli — titanium keystone and ice-blue alignment seam" width="920">
+  <img src="https://r-varun.github.io/namecheap-cli/assets/banner.png" alt="Namecheap CLI" width="920">
 </p>
 
 <h1 align="center">Namecheap CLI</h1>
@@ -9,15 +9,35 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/namecheap-agent-cli/"><img src="https://img.shields.io/pypi/v/namecheap-agent-cli" alt="PyPI version"></a>
   <a href="https://github.com/R-Varun/namecheap-cli/actions/workflows/ci.yml"><img src="https://github.com/R-Varun/namecheap-cli/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://r-varun.github.io/namecheap-cli/"><img src="https://img.shields.io/badge/docs-r--varun.github.io-8ADAE6?labelColor=080A0D" alt="Website"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB?labelColor=080A0D" alt="Python 3.11+"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/dependencies-zero-BFC2C4?labelColor=080A0D" alt="Zero runtime dependencies"></a>
-  <a href="skills/namecheap-dns/SKILL.md"><img src="https://img.shields.io/badge/agent_skill-SKILL.md-377382?labelColor=080A0D" alt="Agent Skill"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-424C55?labelColor=080A0D" alt="MIT License"></a>
+  <a href="https://github.com/R-Varun/namecheap-cli/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/dependencies-zero-BFC2C4?labelColor=080A0D" alt="Zero runtime dependencies"></a>
+  <a href="https://github.com/R-Varun/namecheap-cli/blob/main/skills/namecheap-dns/SKILL.md"><img src="https://img.shields.io/badge/agent_skill-SKILL.md-377382?labelColor=080A0D" alt="Agent Skill"></a>
+  <a href="https://github.com/R-Varun/namecheap-cli/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-424C55?labelColor=080A0D" alt="MIT License"></a>
 </p>
 
 ---
+
+## Install from PyPI
+
+The package is [`namecheap-agent-cli`](https://pypi.org/project/namecheap-agent-cli/). It installs the `namecheap` command and requires Python 3.11 or later.
+
+```sh
+uv tool install namecheap-agent-cli
+namecheap schema
+```
+
+To try it with uv before installing the command, print the JSON schema in one step. This works without a Namecheap account or API key.
+
+```sh
+uvx --from namecheap-agent-cli namecheap schema
+```
+
+With pipx, use `pipx install namecheap-agent-cli`. Inside a Python virtual environment, use `python -m pip install namecheap-agent-cli`.
+
+## How it works
 
 Namecheap's `domains.dns.setHosts` XML endpoint **overwrites an entire zone in a single call**—one missing field in an ad-hoc script can wipe existing `MX`, `TXT`, or `CNAME` records.
 
@@ -37,24 +57,6 @@ Namecheap's `domains.dns.setHosts` XML endpoint **overwrites an entire zone in a
 | **Idle context window cost** | **0 tokens** until needed (`namecheap schema`) | Requires reading custom script | Tool definitions loaded every turn |
 | **Live propagation verification** | Built-in `namecheap dns check` (Cloudflare DoH) | Separate `dig` / `nslookup` glue | Separate tooling |
 | **Runtime footprint** | **Python 3.11+ stdlib only** (0 dependencies) | `requests`, `lxml`, `python-dotenv` | Persistent Node/Python server |
-
-## Install
-
-Requires **Python 3.11+** with zero third-party runtime dependencies.
-
-```sh
-# Install globally in an isolated environment with uv
-uv tool install 'git+https://github.com/R-Varun/namecheap-cli'
-
-# Or with pipx
-pipx install 'git+https://github.com/R-Varun/namecheap-cli'
-```
-
-Want to inspect the full command and schema catalogue first with **zero installation and no API credentials**?
-
-```sh
-uvx --from 'git+https://github.com/R-Varun/namecheap-cli' namecheap schema
-```
 
 ## Quickstart
 
@@ -113,17 +115,14 @@ namecheap domains check example.org example.net
 
 No MCP server or custom XML wrapper needed—agents invoke `namecheap` directly over `subprocess` and parse deterministic JSON on `stdout`.
 
-### Install the bundled Agent Skill (`SKILL.md`)
+### Optional agent skill
 
-Copy [`skills/namecheap-dns`](skills/namecheap-dns/SKILL.md) into your agent's skills directory (Claude Code, Codex, Cursor, OpenClaw):
+Download [`SKILL.md`](https://raw.githubusercontent.com/R-Varun/namecheap-cli/main/skills/namecheap-dns/SKILL.md) and save it to the path your agent reads. Create the `namecheap-dns` directory if needed.
 
-```sh
-# Claude Code
-mkdir -p ~/.claude/skills && cp -R skills/namecheap-dns ~/.claude/skills/
-
-# Codex / cross-agent ~/.agents/skills
-mkdir -p ~/.agents/skills && cp -R skills/namecheap-dns ~/.agents/skills/
-```
+| Agent | File path |
+|---|---|
+| Claude Code | `~/.claude/skills/namecheap-dns/SKILL.md` |
+| Codex | `~/.agents/skills/namecheap-dns/SKILL.md` |
 
 ### Or add a 5-line `CLAUDE.md` / `AGENTS.md` rule
 
@@ -171,11 +170,11 @@ namecheap restore /path/from/result/backup.json --yes --if-match <STATE_HASH>
 
 ## Documentation
 
-- [Agent Integration Guide](docs/agents.md) — Subprocess patterns, batch stdin edits, and error handling
-- [Command Contract](docs/cli.md) — All 18 commands, JSON envelope structure, and exit codes
-- [Write Safety Model](docs/safety.md) — Locking, whole-zone hazards, email modes, and recovery journals
-- [Configuration & Sandbox](docs/configuration.md) — Paths, environment variables, `--sandbox` isolation, and rate spacing
-- [Installable Agent Skill](skills/namecheap-dns/SKILL.md) — Ready-to-drop `SKILL.md` for coding agents
+- [Agent Integration Guide](https://github.com/R-Varun/namecheap-cli/blob/main/docs/agents.md) — Subprocess patterns, batch stdin edits, and error handling
+- [Command Contract](https://github.com/R-Varun/namecheap-cli/blob/main/docs/cli.md) — All 18 commands, JSON envelope structure, and exit codes
+- [Write Safety Model](https://github.com/R-Varun/namecheap-cli/blob/main/docs/safety.md) — Locking, whole-zone hazards, email modes, and recovery journals
+- [Configuration & Sandbox](https://github.com/R-Varun/namecheap-cli/blob/main/docs/configuration.md) — Paths, environment variables, `--sandbox` isolation, and rate spacing
+- [Installable Agent Skill](https://github.com/R-Varun/namecheap-cli/blob/main/skills/namecheap-dns/SKILL.md) — Ready-to-drop `SKILL.md` for coding agents
 
 ## Development
 
@@ -189,7 +188,7 @@ uv run ruff format --check .
 uv build && uv run python scripts/check_distribution.py
 ```
 
-CI validates Python 3.11–3.14 on Linux plus macOS and Windows, verifies wheel and sdist metadata in clean environments, and builds the static documentation site. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md), and [LICENSE](LICENSE).
+CI runs the tests on Linux (Python 3.11–3.14), macOS, and Windows. It also inspects the wheel and source archive, installs the wheel in a clean environment, and builds the documentation site. See [CONTRIBUTING.md](https://github.com/R-Varun/namecheap-cli/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/R-Varun/namecheap-cli/blob/main/SECURITY.md), [CHANGELOG.md](https://github.com/R-Varun/namecheap-cli/blob/main/CHANGELOG.md), and [LICENSE](https://github.com/R-Varun/namecheap-cli/blob/main/LICENSE).
 
 ---
 

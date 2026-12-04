@@ -1,11 +1,14 @@
 # Using Namecheap CLI from an agent
 
-Use the installed `namecheap` binary directly—no MCP server or custom XML wrapper
-is required. Run `namecheap schema` at any time to inspect the full command
-catalogue, conditional argument rules, zone JSON schema, and error-code metadata.
+Run the following command to inspect the command catalogue, zone JSON schema and error codes. It works without API credentials.
 
-If your agent supports portable skills, install [`skills/namecheap-dns/SKILL.md`](../skills/namecheap-dns/SKILL.md)
-into `~/.claude/skills/namecheap-dns/` or `~/.agents/skills/namecheap-dns/`.
+```sh
+uvx --from namecheap-agent-cli namecheap schema
+```
+
+For repeated calls, install the CLI with `uv tool install namecheap-agent-cli` and invoke `namecheap` directly. [PyPI package](https://pypi.org/project/namecheap-agent-cli/)
+
+For the optional agent skill, save [`SKILL.md`](https://raw.githubusercontent.com/R-Varun/namecheap-cli/main/skills/namecheap-dns/SKILL.md) as `~/.claude/skills/namecheap-dns/SKILL.md` (Claude Code) or `~/.agents/skills/namecheap-dns/SKILL.md` (Codex).
 
 ## Authorization & Scope
 
